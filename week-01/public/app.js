@@ -240,14 +240,25 @@ function readForm() {
 /* ---------- reply rendering (text only, never innerHTML) ---------- */
 function richText(text) {
   const frag = document.createDocumentFragment();
-  const clean = text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#{1,6}\s*/gm, "");
-  const parts = clean.split(/(https?:\/\/[^\s)\]]+)/g);
-  for (const part of parts) {
-    if (/^https?:\/\//.test(part)) {
-      const url = part.replace(/[.,;:]+$/, "");
-      frag.append(el("a", { href: url, target: "_blank", rel: "noopener noreferrer", text: url }), part.slice(url.length));
-    } else frag.append(part);
+  const clean = text
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/^#{1,6}\s*/gm, "")
+    .replace(/^(\s*)[*-]\s+/gm, "$1• ");
+  // Markdown links [label](url) first, then bare URLs.
+  const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s)\]]+)/g;
+  let last = 0;
+  for (const m of clean.matchAll(pattern)) {
+    frag.append(clean.slice(last, m.index));
+    if (m[2]) {
+      frag.append(el("a", { href: m[2], target: "_blank", rel: "noopener noreferrer", text: m[1] }));
+      last = m.index + m[0].length;
+    } else {
+      const url = m[3].replace(/[.,;:]+$/, "");
+      frag.append(el("a", { href: url, target: "_blank", rel: "noopener noreferrer", text: url }));
+      last = m.index + url.length;
+    }
   }
+  frag.append(clean.slice(last));
   return frag;
 }
 

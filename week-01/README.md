@@ -80,6 +80,7 @@ Body: `prompt`. Tools `search_product`, `filter_products` (inclusive `maxPrice`,
 `calculate_total`, and `tavily_search` for market comparisons only. Out-of-stock items are never offered as available.
 
 Sample requests for every acceptance test are in [`requests.http`](requests.http).
+Results of running all of them against the live APIs: **[TEST-RESULTS.md](TEST-RESULTS.md)** (37 / 37 passed).
 
 ## Dashboard
 
@@ -118,5 +119,6 @@ week-01/
 ├── scripts/contrast.js
 ├── screenshots/         # live dashboard screenshots + terminal tool log
 ├── test/                # node:test suites
-└── requests.http
+├── requests.http
+└── TEST-RESULTS.md      # live results for every acceptance test
 ```

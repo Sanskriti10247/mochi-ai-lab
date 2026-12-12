@@ -1,20 +1,39 @@
-# Terminal output from 'npm start' during the live screenshot run (tool executions)
+# Terminal output from 'npm start' during the live test run (all 37 requests in requests.http) and screenshots
 🐰 Mochi's AI Lab (Week 1) running on http://localhost:3000
-[tool] tavily_search {"query":"Frontend Developer fresher requirements skills India 2025 2026"}
-[tool] tavily_search {"query":"backend developer fresher requirements skills india 2024 2025"}
-[tool] tavily_search {"query":"AI Engineer job requirements India fresher skills"}
-[tool] get_university_information {"topic":"library"}
-[tool] get_university_information {"topic":"examination"}
-[tool] get_university_information {"topic":"fees"}
-[tool] tavily_search {"query":"Junior Backend Developer jobs Berlin Java requirements 2024 2025"}
-[tool] tavily_search {"query":"backend developer fresher job requirements India Nodejs Express MongoDB"}
-[tool] get_university_information {"topic":"examination"}
-[tool] get_university_information {"topic":"fees"}
-[tool] get_expense_breakdown {}
-[tool] get_budget_status {}
-[tool] filter_products {"category":"laptop","maxPrice":60000,"minRamGB":16}
-[tool] check_stock {"productName":"ASUS Vivobook"}
-[tool] check_stock {"productName":"Dell Inspiron"}
+[tool] search_product {"productName":"ASUS Vivobook"}
 [tool] tavily_search {"query":"ASUS Vivobook 16GB RAM price India online"}
 [tool] search_product {"productName":"ASUS Vivobook"}
-[tool] tavily_search {"query":"ASUS Vivobook price India online"}
+[tool] tavily_search {"query":"ASUS Vivobook 16GB price online India"}
+🐰 Mochi's AI Lab (Week 1) running on http://localhost:3000
+[tool] tavily_search {"query":"frontend developer fresher requirements skills India 2024 2025"}
+[tool] tavily_search {"query":"backend developer fresher jobs requirements India skills Node.js MongoDB Express"}
+[tool] tavily_search {"query":"AI Engineer job requirements India fresher skills 2024 2025"}
+[tool] tavily_search {"query":"junior backend developer jobs berlin java requirements"}
+[tool] get_university_information {"topic":"library"}
+[tool] get_university_information {"topic":"fees"}
+[tool] get_university_information {"topic":"attendance"}
+[tool] get_university_information {"topic":"examination"}
+[tool] get_university_information {"topic":"fees"}
+[tool] get_university_information {"topic":"scholarship"}
+[tool] get_total_expenses {}
+[tool] get_category_expenses {"category":"food"}
+[tool] get_expense_breakdown {}
+[tool] get_budget_status {}
+[tool] get_budget_status {}
+[tool] get_expense_breakdown {}
+[tool] get_budget_status {}
+[tool] get_category_expenses {"category":"rent"}
+[tool] search_product {"productName":"MacBook Air"}
+[tool] filter_products {"category":"laptop","maxPrice":60000}
+[tool] check_stock {"productName":"Dell Inspiron"}
+[tool] filter_products {"category":"laptop","maxPrice":60000,"minRamGB":16}
+[tool] search_product {"productName":"ASUS Vivobook"}
+[tool] tavily_search {"query":"ASUS Vivobook price online India"}
+[tool] filter_products {"category":"laptop"}
+[tool] filter_products {"category":"accessories"}
+[tool] calculate_total {"productNames":["Lenovo IdeaPad","Logitech Mouse"],"budget":60000}
+[tool] calculate_total {"productNames":["Lenovo IdeaPad","Mechanical Keyboard"],"budget":60000}
+[tool] calculate_total {"productNames":["ASUS Vivobook","Logitech Mouse"],"budget":60000}
+[tool] filter_products {"category":"laptop","maxPrice":60000,"minRamGB":16}
+[tool] search_product {"productName":"ASUS Vivobook"}
+[tool] tavily_search {"query":"ASUS Vivobook 16GB RAM online price India"}
