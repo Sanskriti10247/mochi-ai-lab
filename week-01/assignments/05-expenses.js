@@ -80,7 +80,7 @@ export const expenseTools = [
   tool(logged("get_category_expenses", ({ category }) => getCategoryExpenses(category)), {
     name: "get_category_expenses",
     description: "Get the total spent in ONE category (e.g. food, travel, shopping, entertainment, utilities).",
-    schema: z.object({ category: z.string().min(1) }),
+    schema: z.object({ category: z.string() }),
   }),
   tool(logged("get_expense_breakdown", () => getExpenseBreakdown()), {
     name: "get_expense_breakdown",
@@ -97,8 +97,8 @@ export const expenseTools = [
     description:
       "Add a new expense. Only call with userConfirmed=true when the user has explicitly said to add/record it in this message.",
     schema: z.object({
-      category: z.string().min(1),
-      amount: z.number().positive(),
+      category: z.string(),
+      amount: z.number().describe("Amount in INR, must be greater than 0"),
       userConfirmed: z.boolean().describe("True only if the user explicitly asked to add this expense"),
     }),
   }),

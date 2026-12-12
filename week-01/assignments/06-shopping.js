@@ -73,26 +73,26 @@ export const shoppingTools = [
   tool(logged("search_product", ({ productName }) => searchProduct(productName)), {
     name: "search_product",
     description: "Look up one product in OUR store by name: price, RAM, stock.",
-    schema: z.object({ productName: z.string().min(1) }),
+    schema: z.object({ productName: z.string() }),
   }),
   tool(logged("filter_products", (args) => filterProducts(args)), {
     name: "filter_products",
     description: "List OUR store products in a category (laptop or accessories), optionally with an inclusive max price and minimum RAM in GB.",
     schema: z.object({
-      category: z.string().min(1).describe("laptop or accessories"),
-      maxPrice: z.number().positive().optional().describe("Inclusive maximum price in INR"),
-      minRamGB: z.number().positive().optional().describe("Minimum RAM in GB"),
+      category: z.string().describe("laptop or accessories"),
+      maxPrice: z.number().optional().describe("Inclusive maximum price in INR"),
+      minRamGB: z.number().optional().describe("Minimum RAM in GB"),
     }),
   }),
   tool(logged("check_stock", ({ productName }) => checkStock(productName)), {
     name: "check_stock",
     description: "Check whether a product in OUR store is in stock.",
-    schema: z.object({ productName: z.string().min(1) }),
+    schema: z.object({ productName: z.string() }),
   }),
   tool(logged("calculate_total", (args) => calculateTotal(args)), {
     name: "calculate_total",
     description: "Add up OUR store prices for several products and optionally compare with a budget.",
-    schema: z.object({ productNames: z.array(z.string().min(1)).min(1), budget: z.number().positive().optional() }),
+    schema: z.object({ productNames: z.array(z.string()), budget: z.number().optional() }),
   }),
 ];
 

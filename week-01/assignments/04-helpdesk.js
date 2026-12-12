@@ -35,7 +35,7 @@ export const universityTool = tool(
   {
     name: "get_university_information",
     description: `Look up official university information for ONE topic. Available topics: ${TOPICS.join(", ")}. Call it once per topic when a question covers several topics.`,
-    schema: z.object({ topic: z.string().min(1).describe(`One of: ${TOPICS.join(", ")}`) }),
+    schema: z.object({ topic: z.string().describe(`One of: ${TOPICS.join(", ")}`) }),
   },
 );
 

@@ -41,3 +41,14 @@ test("06: store tools", () => {
   assert.equal(t.total, 56500);
   assert.equal(t.withinBudget, true);
 });
+
+test("tool schemas avoid JSON-schema keywords Gemini rejects", async () => {
+  const { toJsonSchema } = await import("@langchain/core/utils/json_schema");
+  const { universityTool } = await import("../assignments/04-helpdesk.js");
+  const { makeTavilyTool } = await import("../lib/tavily.js");
+  const all = [universityTool, ...exp.expenseTools, ...(await import("../assignments/06-shopping.js")).shoppingTools, makeTavilyTool()];
+  for (const t of all) {
+    const json = JSON.stringify(toJsonSchema(t.schema));
+    assert.doesNotMatch(json, /exclusiveMinimum|exclusiveMaximum/, t.name);
+  }
+});

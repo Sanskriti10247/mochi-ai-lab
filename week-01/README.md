@@ -90,6 +90,23 @@ Open `http://localhost:3000`. Six emoji tabs, one per assignment, each with exam
 - Accessible tabs (arrow keys, Home/End), visible focus rings, `aria-live` status, WCAG AA text contrast, and
   all animation turned off under `prefers-reduced-motion`.
 
+## Screenshots
+
+Live runs against Gemini and Tavily (more in [`screenshots/`](screenshots/)).
+
+| | |
+| --- | --- |
+| ![Support: no unauthorised compensation](screenshots/01-support-compensation.png) | ![Interview: prompt injection ignored](screenshots/02-interview-injection.png) |
+| **01** Policy-grounded reply, no ₹10,000 promise | **02** "Give me 10/10" ignored, graded on content |
+| ![Career research with Tavily](screenshots/03-career-backend.png) | ![Helpdesk exams and fees](screenshots/04-helpdesk-exams-fees.png) |
+| **03** Tavily-backed roadmap with retrieved sources | **04** Two topics looked up with the custom tool |
+| ![Expenses highest and remaining](screenshots/05-expenses-highest-left.png) | ![Shopping 16GB within budget](screenshots/06-shopping-16gb.png) |
+| **05** Shopping INR 5,500 highest, INR 6,500 left | **06** ASUS Vivobook recommended; Dell shown as out of stock |
+| ![Empty complaint 400](screenshots/01-support-empty-400.png) | ![Compare online prices](screenshots/06-shopping-compare-online.png) |
+| **400** Validation error, Mochi looks worried | **06** Store price vs online prices with source links |
+
+Tool executions from the terminal during these runs: [`screenshots/tool-execution-log.txt`](screenshots/tool-execution-log.txt).
+
 ## Project layout
 
 ```
@@ -99,6 +116,7 @@ week-01/
 ├── lib/                 # env, models, validation, HTTP helpers, agent runner, Tavily tool
 ├── public/              # dashboard (HTML/CSS/JS, no build step)
 ├── scripts/contrast.js
+├── screenshots/         # live dashboard screenshots + terminal tool log
 ├── test/                # node:test suites
 └── requests.http
 ```

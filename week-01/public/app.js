@@ -333,3 +333,7 @@ els.form.addEventListener("submit", async (e) => {
 renderTabs();
 const fromHash = ASSIGNMENTS.find((a) => `#${a.id}` === location.hash);
 selectTab(fromHash?.id ?? ASSIGNMENTS[0].id);
+window.addEventListener("hashchange", () => {
+  const target = ASSIGNMENTS.find((a) => `#${a.id}` === location.hash);
+  if (target && target !== current) selectTab(target.id);
+});
