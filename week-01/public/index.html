@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mochi's AI Lab · Week 1</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐰</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Decorative sprinkles (stars, hearts, dots) -->
+  <div class="sprinkles" aria-hidden="true">
+    <svg class="sprinkle s1" viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/></svg>
+    <svg class="sprinkle s2 heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.4 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.4 0 5.8 3.3 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>
+    <svg class="sprinkle s3" viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/></svg>
+    <svg class="sprinkle s4 heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.4 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.4 0 5.8 3.3 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>
+    <svg class="sprinkle s5" viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6z"/></svg>
+    <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="dot d4"></span>
+  </div>
+
+  <a class="skip-link" href="#panel">Skip to the assignment</a>
+
+  <header class="hero">
+    <div class="hero-mochi">
+      <!-- Mochi: an original round bunny with a bow -->
+      <svg id="mochi" class="mochi" data-state="idle" viewBox="0 0 200 200" role="img" aria-labelledby="mochi-title">
+        <title id="mochi-title">Mochi the bunny</title>
+        <g class="mochi-body">
+          <g class="ear ear-left">
+            <ellipse cx="72" cy="52" rx="17" ry="42" fill="#fffdfb" stroke="#4a2338" stroke-width="4"/>
+            <ellipse cx="72" cy="56" rx="8" ry="28" fill="#ffc2d1"/>
+          </g>
+          <g class="ear ear-right">
+            <ellipse cx="128" cy="52" rx="17" ry="42" fill="#fffdfb" stroke="#4a2338" stroke-width="4"/>
+            <ellipse cx="128" cy="56" rx="8" ry="28" fill="#ffc2d1"/>
+          </g>
+          <g class="bow" transform="translate(138 40)">
+            <path d="M0 0 L-22 -14 Q-28 0 -22 14 Z" fill="#e3d7ff" stroke="#4a2338" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M0 0 L22 -14 Q28 0 22 14 Z" fill="#e3d7ff" stroke="#4a2338" stroke-width="3.5" stroke-linejoin="round"/>
+            <circle r="7" fill="#e0607e" stroke="#4a2338" stroke-width="3.5"/>
+          </g>
+          <ellipse cx="100" cy="128" rx="68" ry="60" fill="#fffdfb" stroke="#4a2338" stroke-width="4"/>
+          <ellipse cx="62" cy="142" rx="11" ry="7" fill="#ffb3c6"/>
+          <ellipse cx="138" cy="142" rx="11" ry="7" fill="#ffb3c6"/>
+
+          <!-- faces: only the one matching data-state is shown -->
+          <g class="face face-idle">
+            <circle cx="76" cy="124" r="6.5" fill="#4a2338"/><circle cx="78" cy="121.5" r="2" fill="#fff"/>
+            <circle cx="124" cy="124" r="6.5" fill="#4a2338"/><circle cx="126" cy="121.5" r="2" fill="#fff"/>
+            <path d="M92 140 q4 5 8 0 q4 5 8 0" fill="none" stroke="#4a2338" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <g class="face face-loading">
+            <g class="blink">
+              <circle cx="78" cy="121" r="6.5" fill="#4a2338"/><circle cx="80" cy="118.5" r="2" fill="#fff"/>
+              <circle cx="126" cy="121" r="6.5" fill="#4a2338"/><circle cx="128" cy="118.5" r="2" fill="#fff"/>
+            </g>
+            <circle cx="100" cy="143" r="4.5" fill="none" stroke="#4a2338" stroke-width="3.5"/>
+            <g class="think-dots" fill="#4a2338">
+              <circle cx="160" cy="92" r="3"/><circle cx="170" cy="80" r="4"/><circle cx="182" cy="64" r="5"/>
+            </g>
+          </g>
+          <g class="face face-happy">
+            <path d="M68 126 q8 -11 16 0" fill="none" stroke="#4a2338" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M116 126 q8 -11 16 0" fill="none" stroke="#4a2338" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M88 138 q12 16 24 0 z" fill="#e0607e" stroke="#4a2338" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M170 70 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#ffd36e" stroke="#4a2338" stroke-width="2"/>
+          </g>
+          <g class="face face-worried">
+            <path d="M66 117 l16 -8" stroke="#4a2338" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M134 117 l-16 -8" stroke="#4a2338" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="76" cy="126" r="6" fill="#4a2338"/><circle cx="124" cy="126" r="6" fill="#4a2338"/>
+            <path d="M88 147 q6 -6 12 0 q6 6 12 0" fill="none" stroke="#4a2338" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M150 100 q6 10 0 14 q-6 -4 0 -14z" fill="#a8d8f0" stroke="#4a2338" stroke-width="2"/>
+          </g>
+        </g>
+      </svg>
+      <div class="status-bubble" id="status" role="status" aria-live="polite">Hi! I'm Mochi. Pick an assignment and let's try it 💕</div>
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow">Week 1 · Gemini · LangChain · Tavily · Agents</p>
+      <h1>Mochi's AI Lab</h1>
+      <p class="lede">Six tiny AI backends, one cozy dashboard. Fill a form, send it, and watch Mochi work.</p>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="Assignments">
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </nav>
+
+  <main id="panel" class="panel" role="tabpanel" tabindex="-1">
+    <section class="card form-card" aria-labelledby="form-title">
+      <div class="card-head">
+        <h2 id="form-title"></h2>
+        <code class="endpoint" id="endpoint"></code>
+      </div>
+      <p class="blurb" id="blurb"></p>
+      <div class="examples" id="examples" role="group" aria-label="Example requests"></div>
+      <form id="form" novalidate>
+        <div id="fields"></div>
+        <button type="submit" class="send" id="send"><span aria-hidden="true">💌</span> Send to Mochi</button>
+      </form>
+    </section>
+
+    <section class="card chat-card" aria-labelledby="reply-title">
+      <h2 id="reply-title">Mochi's reply</h2>
+      <div id="reply" class="reply-area">
+        <p class="empty">Your answer will appear here as a little speech bubble ✿</p>
+      </div>
+      <div id="tools-section" class="tools-section">
+        <h3>Tool stickers <span class="hint">(what the agent looked up)</span></h3>
+        <ul id="stickers" class="stickers"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span aria-hidden="true">✦</span> Mochi AI Lab · Week 1 <span aria-hidden="true">✦</span>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
